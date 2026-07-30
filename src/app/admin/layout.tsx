@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import AdminSidebar from "@/components/admin/AdminSidebar";
+import { Suspense } from "react";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -14,7 +15,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <div className="flex min-h-screen bg-ink-50">
       <AdminSidebar />
+      <Suspense>
       <main className="flex-1 overflow-x-hidden p-8">{children}</main>
+      </Suspense>
     </div>
   );
 }
